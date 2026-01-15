@@ -28,9 +28,9 @@ namespace library
         public Nullable<int> quantity { get; set; }
         public Nullable<decimal> price { get; set; }
     
+        public virtual book book { get; set; }
         public virtual supplier supplier { get; set; }
         public virtual staff staff { get; set; }
         public virtual ICollection<pay> pay { get; set; }
-        public virtual book book { get; set; }
     }
 }

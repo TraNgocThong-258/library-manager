@@ -17,8 +17,8 @@ namespace library
         public staff()
         {
             this.exportRepository = new HashSet<exportRepository>();
-            this.transactionBorrow = new HashSet<transactionBorrow>();
             this.importRepository = new HashSet<importRepository>();
+            this.transactionBorrow = new HashSet<transactionBorrow>();
         }
     
         public int idStaff { get; set; }
@@ -29,9 +29,7 @@ namespace library
         public string role { get; set; }
     
         public virtual ICollection<exportRepository> exportRepository { get; set; }
-        public virtual ICollection<transactionBorrow> transactionBorrow { get; set; }
         public virtual ICollection<importRepository> importRepository { get; set; }
-
-
+        public virtual ICollection<transactionBorrow> transactionBorrow { get; set; }
     }
 }

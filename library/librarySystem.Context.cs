@@ -25,18 +25,17 @@ namespace library
             throw new UnintentionalCodeFirstException();
         }
     
+        public DbSet<book> book { get; set; }
         public DbSet<bookshelf> bookshelf { get; set; }
+        public DbSet<category> category { get; set; }
         public DbSet<exportRepository> exportRepository { get; set; }
+        public DbSet<importRepository> importRepository { get; set; }
         public DbSet<inventory> inventory { get; set; }
+        public DbSet<pay> pay { get; set; }
         public DbSet<reader> reader { get; set; }
         public DbSet<staff> staff { get; set; }
-        public DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public DbSet<category> category { get; set; }
         public DbSet<supplier> supplier { get; set; }
         public DbSet<transactionBorrow> transactionBorrow { get; set; }
-        public DbSet<pay> pay { get; set; }
-        public DbSet<importRepository> importRepository { get; set; }
-        public DbSet<book> book { get; set; }
         public DbSet<transactionReturn> transactionReturn { get; set; }
     }
 }

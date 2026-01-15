@@ -223,9 +223,6 @@
     <Compile Include="supplier.cs">
       <DependentUpon>librarySystem.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>librarySystem.tt</DependentUpon>
-    </Compile>
     <Compile Include="transactionBorrow.cs">
       <DependentUpon>librarySystem.tt</DependentUpon>
     </Compile>
@@ -335,6 +332,8 @@
     <Content Include="Views\transactionReturn\Index.cshtml" />
     <Content Include="Views\transactionReturn\Details.cshtml" />
     <Content Include="Views\Staff\Login.cshtml" />
+    <Content Include="Views\Shared\_LayoutUser.cshtml" />
+    <Content Include="Views\Book\UserIndex.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

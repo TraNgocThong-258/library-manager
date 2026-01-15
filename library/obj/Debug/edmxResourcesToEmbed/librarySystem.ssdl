@@ -17,6 +17,8 @@
     <Property Name="price" Type="decimal" Precision="10" Scale="0" />
     <Property Name="quantity" Type="int" />
     <Property Name="quantityTotal" Type="int" />
+    <Property Name="link_ebook" Type="nvarchar" MaxLength="500" />
+    <Property Name="img_book" Type="nvarchar" MaxLength="500" />
   </EntityType>
   <EntityType Name="bookshelf">
     <Key>
@@ -115,16 +117,6 @@
     <Property Name="phone" Type="nvarchar" MaxLength="50" />
     <Property Name="createdAt" Type="datetime" />
   </EntityType>
-  <EntityType Name="sysdiagrams">
-    <Key>
-      <PropertyRef Name="diagram_id" />
-    </Key>
-    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
-    <Property Name="principal_id" Type="int" Nullable="false" />
-    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-    <Property Name="version" Type="int" />
-    <Property Name="definition" Type="varbinary(max)" />
-  </EntityType>
   <EntityType Name="transactionBorrow">
     <Key>
       <PropertyRef Name="transactionID" />
@@ -148,9 +140,10 @@
     <Property Name="fk_transactionID" Type="int" />
     <Property Name="overDueDate" Type="datetime" />
     <Property Name="overDueNumber" Type="int" />
-    <Property Name="fineAmount" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="fineAmount" Type="decimal" Precision="10" Scale="0" />
+    <Property Name="note" Type="nvarchar(max)" />
   </EntityType>
-  <Association Name="FK__book__fk_idBooks__1920BF5C">
+  <Association Name="FK__book__fk_idBooks__628FA481">
     <End Role="bookshelf" Type="Self.bookshelf" Multiplicity="0..1" />
     <End Role="book" Type="Self.book" Multiplicity="*" />
     <ReferentialConstraint>
@@ -162,7 +155,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__book__fk_idCateg__182C9B23">
+  <Association Name="FK__book__fk_idCateg__619B8048">
     <End Role="category" Type="Self.category" Multiplicity="0..1" />
     <End Role="book" Type="Self.book" Multiplicity="*" />
     <ReferentialConstraint>
@@ -174,7 +167,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__exportRep__fk_id__21B6055D">
+  <Association Name="FK__exportRep__fk_id__6383C8BA">
     <End Role="staff" Type="Self.staff" Multiplicity="0..1" />
     <End Role="exportRepository" Type="Self.exportRepository" Multiplicity="*" />
     <ReferentialConstraint>
@@ -186,7 +179,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__exportRep__fk_id__22AA2996">
+  <Association Name="FK__exportRep__fk_id__6477ECF3">
     <End Role="book" Type="Self.book" Multiplicity="0..1" />
     <End Role="exportRepository" Type="Self.exportRepository" Multiplicity="*" />
     <ReferentialConstraint>
@@ -198,7 +191,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__importRep__fk_id__5DCAEF64">
+  <Association Name="FK__importRep__fk_id__656C112C">
     <End Role="supplier" Type="Self.supplier" Multiplicity="0..1" />
     <End Role="importRepository" Type="Self.importRepository" Multiplicity="*" />
     <ReferentialConstraint>
@@ -210,7 +203,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__importRep__fk_id__5EBF139D">
+  <Association Name="FK__importRep__fk_id__66603565">
     <End Role="staff" Type="Self.staff" Multiplicity="0..1" />
     <End Role="importRepository" Type="Self.importRepository" Multiplicity="*" />
     <ReferentialConstraint>
@@ -222,7 +215,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__importRep__fk_id__5FB337D6">
+  <Association Name="FK__importRep__fk_id__6754599E">
     <End Role="book" Type="Self.book" Multiplicity="0..1" />
     <End Role="importRepository" Type="Self.importRepository" Multiplicity="*" />
     <ReferentialConstraint>
@@ -234,7 +227,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__inventory__fk_id__1DE57479">
+  <Association Name="FK__inventory__fk_id__68487DD7">
     <End Role="book" Type="Self.book" Multiplicity="0..1" />
     <End Role="inventory" Type="Self.inventory" Multiplicity="*" />
     <ReferentialConstraint>
@@ -246,7 +239,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__transacti__fk_tr__534D60F1">
+  <Association Name="FK__transacti__fk_tr__6D0D32F4">
     <End Role="transactionBorrow" Type="Self.transactionBorrow" Multiplicity="0..1" />
     <End Role="transactionReturn" Type="Self.transactionReturn" Multiplicity="*" />
     <ReferentialConstraint>
@@ -317,42 +310,41 @@
     <EntitySet Name="reader" EntityType="Self.reader" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="staff" EntityType="Self.staff" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="supplier" EntityType="Self.supplier" Schema="dbo" store:Type="Tables" />
-    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="transactionBorrow" EntityType="Self.transactionBorrow" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="transactionReturn" EntityType="Self.transactionReturn" Schema="dbo" store:Type="Tables" />
-    <AssociationSet Name="FK__book__fk_idBooks__1920BF5C" Association="Self.FK__book__fk_idBooks__1920BF5C">
+    <AssociationSet Name="FK__book__fk_idBooks__628FA481" Association="Self.FK__book__fk_idBooks__628FA481">
       <End Role="bookshelf" EntitySet="bookshelf" />
       <End Role="book" EntitySet="book" />
     </AssociationSet>
-    <AssociationSet Name="FK__book__fk_idCateg__182C9B23" Association="Self.FK__book__fk_idCateg__182C9B23">
+    <AssociationSet Name="FK__book__fk_idCateg__619B8048" Association="Self.FK__book__fk_idCateg__619B8048">
       <End Role="category" EntitySet="category" />
       <End Role="book" EntitySet="book" />
     </AssociationSet>
-    <AssociationSet Name="FK__exportRep__fk_id__21B6055D" Association="Self.FK__exportRep__fk_id__21B6055D">
+    <AssociationSet Name="FK__exportRep__fk_id__6383C8BA" Association="Self.FK__exportRep__fk_id__6383C8BA">
       <End Role="staff" EntitySet="staff" />
       <End Role="exportRepository" EntitySet="exportRepository" />
     </AssociationSet>
-    <AssociationSet Name="FK__exportRep__fk_id__22AA2996" Association="Self.FK__exportRep__fk_id__22AA2996">
+    <AssociationSet Name="FK__exportRep__fk_id__6477ECF3" Association="Self.FK__exportRep__fk_id__6477ECF3">
       <End Role="book" EntitySet="book" />
       <End Role="exportRepository" EntitySet="exportRepository" />
     </AssociationSet>
-    <AssociationSet Name="FK__importRep__fk_id__5DCAEF64" Association="Self.FK__importRep__fk_id__5DCAEF64">
+    <AssociationSet Name="FK__importRep__fk_id__656C112C" Association="Self.FK__importRep__fk_id__656C112C">
       <End Role="supplier" EntitySet="supplier" />
       <End Role="importRepository" EntitySet="importRepository" />
     </AssociationSet>
-    <AssociationSet Name="FK__importRep__fk_id__5EBF139D" Association="Self.FK__importRep__fk_id__5EBF139D">
+    <AssociationSet Name="FK__importRep__fk_id__66603565" Association="Self.FK__importRep__fk_id__66603565">
       <End Role="staff" EntitySet="staff" />
       <End Role="importRepository" EntitySet="importRepository" />
     </AssociationSet>
-    <AssociationSet Name="FK__importRep__fk_id__5FB337D6" Association="Self.FK__importRep__fk_id__5FB337D6">
+    <AssociationSet Name="FK__importRep__fk_id__6754599E" Association="Self.FK__importRep__fk_id__6754599E">
       <End Role="book" EntitySet="book" />
       <End Role="importRepository" EntitySet="importRepository" />
     </AssociationSet>
-    <AssociationSet Name="FK__inventory__fk_id__1DE57479" Association="Self.FK__inventory__fk_id__1DE57479">
+    <AssociationSet Name="FK__inventory__fk_id__68487DD7" Association="Self.FK__inventory__fk_id__68487DD7">
       <End Role="book" EntitySet="book" />
       <End Role="inventory" EntitySet="inventory" />
     </AssociationSet>
-    <AssociationSet Name="FK__transacti__fk_tr__534D60F1" Association="Self.FK__transacti__fk_tr__534D60F1">
+    <AssociationSet Name="FK__transacti__fk_tr__6D0D32F4" Association="Self.FK__transacti__fk_tr__6D0D32F4">
       <End Role="transactionBorrow" EntitySet="transactionBorrow" />
       <End Role="transactionReturn" EntitySet="transactionReturn" />
     </AssociationSet>

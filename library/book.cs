@@ -35,6 +35,8 @@ namespace library
         public Nullable<decimal> price { get; set; }
         public Nullable<int> quantity { get; set; }
         public Nullable<int> quantityTotal { get; set; }
+        public string link_ebook { get; set; }
+        public string img_book { get; set; }
     
         public virtual bookshelf bookshelf { get; set; }
         public virtual category category { get; set; }

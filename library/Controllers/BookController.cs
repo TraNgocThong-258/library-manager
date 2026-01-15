@@ -29,6 +29,29 @@ namespace library.Controllers
             return View(books);
         }
 
+        public ActionResult UserIndex(FormCollection searchdata)
+        {
+            var books = library.book
+                .Include(b => b.category)
+                .Include(b => b.bookshelf)
+                .Where(b => b.quantity > 0 && !string.IsNullOrEmpty(b.link_ebook)) // CHỈ LẤY SÁCH CÓ EBOOK
+                .ToList();
+
+            if (!string.IsNullOrEmpty(searchdata["Search"]))
+            {
+                string searchKeyword = searchdata["Search"].ToLower();
+                books = books.Where(x =>
+                    x.titleBook.ToLower().Contains(searchKeyword) ||
+                    x.authorName.ToLower().Contains(searchKeyword) ||
+                    x.publisher.ToLower().Contains(searchKeyword) ||
+                    (x.category != null && x.category.nameCategory.ToLower().Contains(searchKeyword))
+                ).ToList();
+            }
+
+            ViewBag.TotalEbooks = books.Count;
+            return View(books);
+        }
+
         public ActionResult Details(int id)
         {
             var book = library.book
@@ -55,13 +78,23 @@ namespace library.Controllers
             return View();
         }
 
-        // POST: Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(book newBook)
         {
             if (ModelState.IsValid) // Check if the model is valid
             {
+                // Có thể thêm xử lý URL nếu cần
+                if (!string.IsNullOrEmpty(newBook.img_book) && !newBook.img_book.StartsWith("http"))
+                {
+                    newBook.img_book = "https://" + newBook.img_book;
+                }
+
+                if (!string.IsNullOrEmpty(newBook.link_ebook) && !newBook.link_ebook.StartsWith("http"))
+                {
+                    newBook.link_ebook = "https://" + newBook.link_ebook;
+                }
+
                 library.book.Add(newBook); // Add the new book to the context
                 library.SaveChanges(); // Save changes to the database
 
@@ -90,8 +123,11 @@ namespace library.Controllers
 
             var categories = library.category.ToList();
             var bookshelf = library.bookshelf.ToList();
-            ViewBag.fk_idCategory = new SelectList(categories, "idCategory", "nameCategory");
-            ViewBag.fk_idBookshelf = new SelectList(bookshelf, "idBookshelf", "nameBookshelfRow");
+
+            // Ensure dropdown lists are populated with correct selected value
+            ViewBag.fk_idCategory = new SelectList(categories, "idCategory", "nameCategory", book.fk_idCategory);
+            ViewBag.fk_idBookshelf = new SelectList(bookshelf, "idBookshelf", "nameBookshelfRow", book.fk_idBookshelf);
+
             return View(book); // Pass the book object to the view
         }
 
@@ -102,6 +138,17 @@ namespace library.Controllers
         {
             if (ModelState.IsValid) // Check if the model is valid
             {
+                // Fix URL formats if needed
+                if (!string.IsNullOrEmpty(updatedBook.img_book) && !updatedBook.img_book.StartsWith("http"))
+                {
+                    updatedBook.img_book = "https://" + updatedBook.img_book;
+                }
+
+                if (!string.IsNullOrEmpty(updatedBook.link_ebook) && !updatedBook.link_ebook.StartsWith("http"))
+                {
+                    updatedBook.link_ebook = "https://" + updatedBook.link_ebook;
+                }
+
                 // Attach the updatedBook to the context
                 library.Entry(updatedBook).State = EntityState.Modified;
                 library.SaveChanges(); // Save changes to the database
@@ -109,10 +156,12 @@ namespace library.Controllers
                 return RedirectToAction("Details", new { id = updatedBook.idBook }); // Redirect to the Details page of the updated book
             }
 
+            // Repopulate dropdowns if validation fails
             var categories = library.category.ToList();
             var bookshelf = library.bookshelf.ToList();
-            ViewBag.fk_idCategory = new SelectList(categories, "idCategory", "nameCategory");
-            ViewBag.fk_idBookshelf = new SelectList(bookshelf, "idBookshelf", "nameBookshelfRow");
+            ViewBag.fk_idCategory = new SelectList(categories, "idCategory", "nameCategory", updatedBook.fk_idCategory);
+            ViewBag.fk_idBookshelf = new SelectList(bookshelf, "idBookshelf", "nameBookshelfRow", updatedBook.fk_idBookshelf);
+
             return View(updatedBook); // Return the view with the invalid model
         }
         public ActionResult Delete(int id)

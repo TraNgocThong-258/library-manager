@@ -1,0 +1,722 @@
+﻿@model IEnumerable<library.book>
+
+@{
+    ViewBag.Title = "Sách Ebook";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+@section search {
+    <div class="search-container" style="width: 500px;">
+        @using (Html.BeginForm("UserIndex", "Book", FormMethod.Get, new { @class = "search-form" }))
+        {
+            <div class="input-group search-group">
+                @Html.TextBox("Search", ViewBag.CurrentFilter as string, new
+                {
+                    @id = "searchInput",
+                    @class = "form-control search-input",
+                    @placeholder = "Tìm kiếm ebook theo tiêu đề, tác giả, NXB...",
+                    @aria_label = "Search",
+                    @aria_describedby = "search-button"
+                })
+                <div class="input-group-append">
+                    <button class="btn btn-primary search-button" type="submit" id="search-button">
+                        <i class="fas fa-search"></i> Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    .book-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+        height: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+    .book-image-container {
+        position: relative;
+        overflow: hidden;
+        height: 300px;
+        background: #f8f9fa;
+    }
+
+    .book-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+    }
+
+    .book-card:hover .book-image {
+        transform: scale(1.05);
+    }
+
+    .book-info {
+        padding: 20px;
+    }
+
+    .book-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+        line-height: 1.3;
+        height: 3.2em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    .book-author {
+        color: #666;
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+
+    .book-category {
+        display: inline-block;
+        background: #e9ecef;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: #495057;
+        margin-bottom: 15px;
+    }
+
+    .book-details {
+        margin-top: 15px;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+
+    .detail-item {
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .view-details-btn {
+        margin-top: 15px;
+        width: 100%;
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+        transition: background 0.3s;
+        cursor: pointer;
+    }
+
+        .view-details-btn:hover {
+            background: #0056b3;
+            color: white;
+            text-decoration: none;
+        }
+
+    .no-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        background: #f0f0f0;
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    /* Modal for book details */
+    .modal-content {
+        border-radius: 15px;
+    }
+
+    .modal-header {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .modal-body {
+        padding: 30px;
+    }
+
+    .modal-image {
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        max-height: 500px;
+        object-fit: cover;
+    }
+
+    .modal-info {
+        padding-left: 30px;
+    }
+
+    .modal-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .modal-author {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        margin-bottom: 10px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #555;
+        display: block;
+        margin-bottom: 3px;
+    }
+
+    .info-value {
+        color: #333;
+    }
+
+    .read-ebook-btn {
+        background: #28a745;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.3s;
+        border: none;
+        cursor: pointer;
+    }
+
+        .read-ebook-btn:hover {
+            background: #218838;
+            color: white;
+            text-decoration: none;
+        }
+
+    .bookshelf-info {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 20px;
+        border-left: 4px solid #007bff;
+    }
+
+    .ebook-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #28a745;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        z-index: 1;
+    }
+
+    .header-stats {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .search-container {
+        position: relative;
+    }
+
+    .search-group {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 25px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+        .search-group:focus-within {
+            box-shadow: 0 4px 20px rgba(0, 123, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+    .search-input {
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        background-color: #fff;
+        border-radius: 25px 0 0 25px;
+        transition: all 0.3s ease;
+    }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: none;
+            background-color: #f8f9fa;
+        }
+
+    .search-button {
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 0 25px 25px 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .search-button:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            transform: scale(1.02);
+        }
+
+        .search-button:active {
+            transform: scale(0.98);
+        }
+
+    .search-tag {
+        cursor: pointer;
+        padding: 5px 12px;
+        font-size: 12px;
+        transition: all 0.2s ease;
+        border: 1px solid #dee2e6;
+    }
+
+        .search-tag:hover {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+            transform: translateY(-2px);
+        }
+
+    .searching {
+        animation: pulse 1.5s infinite;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .search-container {
+            width: 100% !important;
+        }
+
+        .search-button span {
+            display: none;
+        }
+
+        .search-button {
+            padding: 12px 15px;
+        }
+
+            .search-button i {
+                margin: 0;
+            }
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header with stats -->
+    <div class="header-stats">
+        <h1 class="text-center mb-3">EBOOK LIBRARY</h1>
+        <div class="row text-center">
+            <div class="col-md-4">
+                <h3>@Model.Count()</h3>
+                <p>Tổng số ebook</p>
+            </div>
+            <div class="col-md-4">
+                <h3>@Model.Select(x => x.category?.nameCategory).Where(x => !string.IsNullOrEmpty(x)).Distinct().Count()</h3>
+                <p>Danh mục</p>
+            </div>
+            <div class="col-md-4">
+                <h3>@Model.Select(x => x.authorName).Where(x => !string.IsNullOrEmpty(x)).Distinct().Count()</h3>
+                <p>Tác giả</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <select class="form-control" id="categoryFilter">
+                <option value="">Tất cả danh mục</option>
+                @if (Model.Any())
+                {
+                    var categories = Model.Select(x => x.category?.nameCategory).Where(x => !string.IsNullOrEmpty(x)).Distinct();
+                    foreach (var category in categories)
+                    {
+                        <option value="@category">@category</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-control" id="languageFilter">
+                <option value="">Tất cả ngôn ngữ</option>
+                @if (Model.Any())
+                {
+                    var languages = Model.Select(x => x.bookLanguage).Where(x => !string.IsNullOrEmpty(x)).Distinct();
+                    foreach (var lang in languages)
+                    {
+                        <option value="@lang">@lang</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+
+    <!-- Book Grid -->
+    <div class="row" id="bookGrid">
+        @foreach (var item in Model.Where(x => !string.IsNullOrEmpty(x.link_ebook)))
+        {
+            <div class="col-lg-4 col-md-6 mb-4 book-item"
+                 data-category="@Html.Raw(item.category?.nameCategory?.Replace("'", "\\'"))"
+                 data-language="@Html.Raw(item.bookLanguage?.Replace("'", "\\'"))">
+                <div class="book-card">
+
+                    <!-- Book Image -->
+                    <div class="book-image-container">
+                        @if (!string.IsNullOrEmpty(item.img_book))
+                        {
+                            <img src="@item.img_book"
+                                 alt="@item.titleBook"
+                                 class="book-image"
+                                 onclick="openBookModal('@item.idBook')">
+                        }
+                        else
+                        {
+                            <div class="no-image" onclick="openBookModal('@item.idBook')">
+                                <i class="fas fa-book fa-3x"></i>
+                                <p class="mt-2">Không có ảnh</p>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Book Info -->
+                    <div class="book-info">
+                        <h3 class="book-title">@item.titleBook</h3>
+                        <p class="book-author">
+                            <i class="fas fa-user"></i> @item.authorName
+                        </p>
+
+                        @if (item.category != null)
+                        {
+                            <span class="book-category">
+                                <i class="fas fa-tag"></i> @item.category.nameCategory
+                            </span>
+                        }
+
+                        <div class="book-details">
+                            <div class="detail-item">
+                                <span class="detail-label">NXB:</span> @item.publisher
+                            </div>
+                            @if (item.pubDate.HasValue)
+                            {
+                                <div class="detail-item">
+                                    <span class="detail-label">Năm XB:</span> @item.pubDate.Value.Year
+                                </div>
+                            }
+                            <div class="detail-item">
+                                <span class="detail-label">Ngôn ngữ:</span> @item.bookLanguage
+                            </div>
+                        </div>
+
+                        <button class="view-details-btn" onclick="openBookModal('@item.idBook')">
+                            <i class="fas fa-info-circle"></i> Xem chi tiết & Đọc ebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal for Book Details -->
+            <div class="modal fade" id="bookModal-@item.idBook" tabindex="-1" role="dialog" aria-labelledby="bookModalLabel-@item.idBook">
+                <div class="modal-dialog modal-lg" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="bookModalLabel-@item.idBook">Thông tin chi tiết sách</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <!-- Left: Large Image -->
+                                <div class="col-md-5">
+                                    @if (!string.IsNullOrEmpty(item.img_book))
+                                    {
+                                        <img src="@item.img_book"
+                                             alt="@item.titleBook"
+                                             class="img-fluid modal-image">
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center py-5" style="background: #f8f9fa; border-radius: 10px;">
+                                            <i class="fas fa-book fa-5x text-muted"></i>
+                                            <p class="mt-3">Không có ảnh</p>
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Right: Book Information -->
+                                <div class="col-md-7 modal-info">
+                                    <h2 class="modal-title">@item.titleBook</h2>
+                                    <p class="modal-author">
+                                        <i class="fas fa-user"></i> @item.authorName
+                                    </p>
+
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <span class="info-label">Nhà xuất bản:</span>
+                                            <span class="info-value">@item.publisher</span>
+                                        </div>
+
+                                        @if (item.pubDate.HasValue)
+                                        {
+                                            <div class="info-item">
+                                                <span class="info-label">Ngày xuất bản:</span>
+                                                <span class="info-value">@item.pubDate.Value.ToString("dd/MM/yyyy")</span>
+                                            </div>
+                                        }
+
+                                        @if (item.reprintDate.HasValue)
+                                        {
+                                            <div class="info-item">
+                                                <span class="info-label">Tái bản:</span>
+                                                <span class="info-value">@item.reprintDate.Value.ToString("dd/MM/yyyy")</span>
+                                            </div>
+                                        }
+
+                                        <div class="info-item">
+                                            <span class="info-label">Số trang:</span>
+                                            <span class="info-value">@item.numberOfPages</span>
+                                        </div>
+
+                                        <div class="info-item">
+                                            <span class="info-label">Ngôn ngữ:</span>
+                                            <span class="info-value">@item.bookLanguage</span>
+                                        </div>
+
+                                        <div class="info-item">
+                                            <span class="info-label">Giá:</span>
+                                            <span class="info-value">@string.Format("{0:N0}", item.price) VNĐ</span>
+                                        </div>
+
+                                        @if (item.category != null)
+                                        {
+                                            <div class="info-item">
+                                                <span class="info-label">Danh mục:</span>
+                                                <span class="info-value">@item.category.nameCategory</span>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <!-- Ebook Section -->
+                                    <div class="ebook-section mt-4 p-3" style="background: #e8f5e9; border-radius: 8px; border-left: 4px solid #28a745;">
+                                        <h5><i class="fas fa-book-open text-success"></i> Ebook sẵn có</h5>
+                                        <p class="mb-3">Click nút bên dưới để đọc ebook ngay:</p>
+
+                                        <a href="@item.link_ebook"
+                                           target="_blank"
+                                           class="btn btn-success btn-lg btn-block read-ebook-link">
+                                            <i class="fas fa-external-link-alt"></i> Đọc Ebook ngay
+                                        </a>
+
+                                        <small class="text-muted d-block mt-2">
+                                            <i class="fas fa-info-circle"></i> Ebook sẽ mở trong tab mới
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-book fa-5x text-muted mb-3"></i>
+            <h3>Không tìm thấy ebook nào</h3>
+            <p class="text-muted">Hiện chưa có ebook nào trong thư viện</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            console.log("Filter script loaded");
+
+            // Search functionality (real-time)
+            $('#searchInput').on('input', function () {
+                var searchTerm = $(this).val().toLowerCase().trim();
+                console.log("Searching for:", searchTerm);
+
+                filterBooksWithSearch(searchTerm);
+            });
+
+            // Filter functionality for dropdowns
+            $('#categoryFilter, #languageFilter').change(function () {
+                console.log("Filter changed");
+                filterBooksWithSearch($('#searchInput').val().toLowerCase().trim());
+            });
+
+            function filterBooksWithSearch(searchTerm = '') {
+                var category = $('#categoryFilter').val();
+                var language = $('#languageFilter').val();
+
+                console.log("Search term:", searchTerm);
+                console.log("Category filter:", category);
+                console.log("Language filter:", language);
+
+                $('.book-item').each(function () {
+                    var itemCategory = $(this).data('category') || '';
+                    var itemLanguage = $(this).data('language') || '';
+                    var item = $(this);
+
+                    // Get text content for searching
+                    var title = item.find('.book-title').text().toLowerCase();
+                    var author = item.find('.book-author').text().toLowerCase();
+                    var publisher = item.find('.detail-item:contains("NXB:")').text().toLowerCase().replace('nxb:', '').trim();
+                    var categoryText = item.find('.book-category').text().toLowerCase();
+                    var languageText = item.find('.detail-item:contains("Ngôn ngữ:")').text().toLowerCase().replace('ngôn ngữ:', '').trim();
+
+                    var showItem = true;
+
+                    // Search filter
+                    if (searchTerm !== '') {
+                        var matchesSearch =
+                            title.includes(searchTerm) ||
+                            author.includes(searchTerm) ||
+                            publisher.includes(searchTerm) ||
+                            categoryText.includes(searchTerm) ||
+                            languageText.includes(searchTerm);
+
+                        if (!matchesSearch) {
+                            showItem = false;
+                        }
+                    }
+
+                    // Category filter
+                    if (category && category !== '' && itemCategory.toLowerCase() !== category.toLowerCase()) {
+                        showItem = false;
+                    }
+
+                    // Language filter
+                    if (language && language !== '' && itemLanguage.toLowerCase() !== language.toLowerCase()) {
+                        showItem = false;
+                    }
+
+                    if (showItem) {
+                        item.show();
+                    } else {
+                        item.hide();
+                    }
+                });
+
+                // Remove existing no-results message
+                $('.no-results-message').remove();
+
+                // Show message if no items visible
+                var visibleItems = $('.book-item:visible').length;
+                if (visibleItems === 0) {
+                    $('#bookGrid').append('<div class="col-12 text-center py-5 no-results-message"><p><i class="fas fa-search fa-2x text-muted mb-3"></i><br>Không tìm thấy sách phù hợp với tìm kiếm và bộ lọc</p></div>');
+                }
+            }
+
+            // Direct ebook link functionality
+            $('.read-ebook-link').click(function (e) {
+                e.preventDefault();
+                var url = $(this).attr('href');
+                if (url && url !== '#') {
+                    window.open(url, '_blank');
+                } else {
+                    alert('Link ebook không khả dụng');
+                }
+            });
+
+            // Initialize with current search term if any
+            var currentSearch = $('#searchInput').val();
+            if (currentSearch) {
+                filterBooksWithSearch(currentSearch.toLowerCase().trim());
+            }
+        });
+
+        // Function to open book modal
+        function openBookModal(bookId) {
+            $('#bookModal-' + bookId).modal('show');
+        }
+
+        // Direct open ebook function
+        function openEbook(ebookUrl) {
+            if (ebookUrl && ebookUrl !== '#') {
+                window.open(ebookUrl, '_blank');
+            } else {
+                alert('Link ebook không khả dụng');
+            }
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            // Click tag to search
+            $('.search-tag').click(function () {
+                var tagText = $(this).text();
+                $('#searchInput').val(tagText);
+                $('.search-form').submit();
+            });
+
+            // Show search tags when input is focused
+            $('#searchInput').focus(function () {
+                $('#searchTags').fadeIn(300);
+            });
+
+            // Optional: hide tags when clicking outside
+            $(document).click(function (e) {
+                if (!$(e.target).closest('.search-container').length) {
+                    $('#searchTags').fadeOut(200);
+                }
+            });
+
+            // Add searching animation on submit
+            $('.search-form').submit(function () {
+                $('.search-button').addClass('searching');
+                setTimeout(function () {
+                    $('.search-button').removeClass('searching');
+                }, 1500);
+            });
+
+            // Auto-focus search input if there's a search term
+            var currentSearch = $('#searchInput').val();
+            if (currentSearch && currentSearch.trim() !== '') {
+                $('#searchTags').show();
+            }
+        });
+    </script>
+}

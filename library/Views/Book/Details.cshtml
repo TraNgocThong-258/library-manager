@@ -87,17 +87,53 @@
             <dd class="col-sm-9">
                 @Html.DisplayFor(model => model.price)
             </dd>
+            
             <dt class="col-sm-3">
                 @Html.DisplayNameFor(model => model.quantity)
             </dt>
             <dd class="col-sm-9">
                 @Html.DisplayFor(model => model.quantity)
             </dd>
+            
             <dt class="col-sm-3">
                 @Html.DisplayNameFor(model => model.quantityTotal)
             </dt>
             <dd class="col-sm-9">
                 @Html.DisplayFor(model => model.quantityTotal)
+            </dd>
+            
+            <!-- Display link_ebook properly -->
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.link_ebook)
+            </dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.link_ebook))
+                {
+                    <a href="@Model.link_ebook" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                        <i class="fas fa-external-link-alt"></i> View Ebook
+                    </a>
+                    <small class="text-muted d-block mt-1">@Model.link_ebook</small>
+                }
+                else
+                {
+                    <span class="text-muted">N/A</span>
+                }
+            </dd>
+            
+            <!-- Display img_book if you want -->
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.img_book)
+            </dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.img_book))
+                {
+                    <img src="@Model.img_book" alt="Book Cover" class="img-thumbnail" style="max-width: 200px; max-height: 300px;" />
+                    <small class="text-muted d-block mt-1">@Model.img_book</small>
+                }
+                else
+                {
+                    <span class="text-muted">N/A</span>
+                }
             </dd>
         </dl>
     </div>

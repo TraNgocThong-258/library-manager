@@ -139,7 +139,7 @@ namespace library.Controllers
                 var headerFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 18, new BaseColor(100, 150, 200)); // Light blue-gray
                 var subHeaderFont = FontFactory.GetFont(FontFactory.HELVETICA, 12, new BaseColor(120, 120, 120)); // Light gray
 
-                document.Add(new Paragraph("Library PT", headerFont) { Alignment = Element.ALIGN_CENTER });
+                document.Add(new Paragraph("Library TNT", headerFont) { Alignment = Element.ALIGN_CENTER });
                 document.Add(new Paragraph("Library Address: 123 abc, TP.HCM", subHeaderFont) { Alignment = Element.ALIGN_CENTER });
                 document.Add(new Paragraph("Contact: 123-456-7890", subHeaderFont) { Alignment = Element.ALIGN_CENTER });
                 document.Add(new Paragraph("\n")); // Adding space

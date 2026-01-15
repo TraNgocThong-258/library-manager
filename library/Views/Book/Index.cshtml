@@ -20,6 +20,7 @@
 
 <h2 class="mt-4 text-center">QUẢN LÝ SÁCH</h2>
 <p>
+    <a href="@Url.Action("UserIndex", "Book")" class="btn btn-info">User View</a>
     <a href="@Url.Action("Create", "Book")" class="btn btn-success">Create New</a>
     <a href="javascript:void(0);" class="btn btn-primary" onclick="showPreviewModal()">Export to Excel</a>
     <a href="@Url.Action("ExportOutdatedBooks", "Book")" class="btn btn-warning">Export Outdated Books</a>
@@ -34,6 +35,12 @@
                 <th></th> <!-- Delete button column -->
                 <th>
                     @Html.DisplayNameFor(model => model.First().idBook)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.First().link_ebook)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.First().img_book)
                 </th>
                 <th>
                     @Html.DisplayNameFor(model => model.First().quantity)
@@ -94,6 +101,32 @@
                     </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.idBook)
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.link_ebook))
+                        {
+                            <a href="@item.link_ebook" target="_blank" rel="noopener noreferrer" class="btn btn-link btn-sm text-primary">
+                                View Ebook
+                            </a>
+                        }
+                        else
+                        {
+                            <span>N/A</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.img_book))
+                        {
+                            <img src="@item.img_book"
+                                 alt="Book cover"
+                                 class="img-thumbnail"
+                                 style="max-width: 80px; max-height: 100px; cursor: pointer;"
+                                 onclick="showImageModal('@item.img_book', '@item.titleBook')" />
+                        }
+                        else
+                        {
+                            <span>N/A</span>
+                        }
                     </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.quantity)

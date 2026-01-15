@@ -155,8 +155,8 @@ namespace library.Controllers
 
                 // Add a header
                 document.Add(new Paragraph("Warehouse Import Bill", titleFont) { Alignment = Element.ALIGN_CENTER });
-                document.Add(new Paragraph("Library PT", boldFont) { Alignment = Element.ALIGN_CENTER });
-                document.Add(new Paragraph("123 TanBinh, 123 456 789, pt@gmai.com", regularFont) { Alignment = Element.ALIGN_CENTER });
+                document.Add(new Paragraph("Library TNT", boldFont) { Alignment = Element.ALIGN_CENTER });
+                document.Add(new Paragraph("123 TanBinh, 123 456 789, tnt@gmai.com", regularFont) { Alignment = Element.ALIGN_CENTER });
                 document.Add(new Paragraph("\n")); // Spacer
 
                 // General Information

@@ -30,9 +30,9 @@ namespace library
         public Nullable<decimal> price { get; set; }
         public string note { get; set; }
     
+        public virtual book book { get; set; }
         public virtual reader reader { get; set; }
         public virtual staff staff { get; set; }
-        public virtual book book { get; set; }
         public virtual ICollection<transactionReturn> transactionReturn { get; set; }
     }
 }

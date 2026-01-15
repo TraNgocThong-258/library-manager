@@ -8,98 +8,548 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <title>Login</title>
+    <title>Library System - Login</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" />
     <style>
+        :root {
+            --primary-color: #3498db;
+            --admin-color: #e74c3c;
+            --user-color: #2ecc71;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background-image: url('https://source.unsplash.com/1600x900/?library,books');
-            background-size: cover;
-            background-position: center;
             font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
 
         .login-container {
-            max-width: 400px;
-            margin: auto;
-            padding: 40px;
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
-            margin-top: 100px;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            min-height: 450px;
+            max-height: 500px;
         }
 
-        .login-header {
-            text-align: center;
-            margin-bottom: 30px;
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, var(--dark-color) 0%, #1a252f 100%);
+            color: white;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .login-section {
+            flex: 1;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 28px;
             font-weight: 700;
-            color: #333;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .welcome-text {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .feature-list i {
+            margin-right: 12px;
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .user-type-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-type-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-type-btn.active {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .user-type-btn.admin {
+            border-color: var(--admin-color);
+        }
+
+        .user-type-btn.admin.active {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+        }
+
+        .user-type-btn.user {
+            border-color: var(--user-color);
+        }
+
+        .user-type-btn.user.active {
+            background: linear-gradient(135deg, #f0fff4 0%, #e6ffed 100%);
+        }
+
+        .user-icon {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .user-type-btn.admin .user-icon {
+            color: var(--admin-color);
+        }
+
+        .user-type-btn.user .user-icon {
+            color: var(--user-color);
+        }
+
+        .user-type-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .user-type-desc {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+
+        .login-form {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .form-header {
+            margin-bottom: 20px;
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+
+        .form-subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
         }
 
         .form-control {
-            border-radius: 5px;
-            border: 1px solid #ced4da;
-            padding: 10px;
+            height: 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 15px;
+            transition: all 0.3s ease;
         }
 
-        .btn-primary {
-            background-color: #007bff;
-            border: none;
-            border-radius: 5px;
-            padding: 10px 15px;
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
             font-size: 16px;
         }
 
-            .btn-primary:hover {
-                background-color: #0056b3;
-            }
-
-        .alert {
-            margin-top: 20px;
+        .input-with-icon .form-control {
+            padding-left: 45px;
         }
 
-        .social-login {
-            margin-top: 20px;
+        .btn-login {
+            height: 45px;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2980b9 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-user-access {
+            height: 45px;
+            width: 100%;
+            background: linear-gradient(135deg, var(--user-color) 0%, #27ae60 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            margin-top: 5px;
+        }
+
+        .btn-user-access:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(46, 204, 113, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .alert {
+            border-radius: 8px;
+            margin-top: 15px;
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .user-access-content {
             text-align: center;
         }
 
-            .social-login a {
-                margin: 0 10px;
-                font-size: 14px;
+        .user-access-content .fa-book-reader {
+            font-size: 60px;
+            color: var(--user-color);
+            margin-bottom: 15px;
+        }
+
+        .user-access-content h4 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .user-access-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .user-access-content .text-muted {
+            font-size: 13px;
+        }
+
+            .welcome-section,
+            .login-section {
+                padding: 30px 20px;
             }
+
+            .user-type-selector {
+                flex-direction: column;
+            }
+
+            .login-container {
+                max-height: none;
+            }
+        }
+
+            .login-container {
+                max-height: 95vh;
+                overflow-y: auto;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="login-container">
-        <h2 class="login-header">Welcome Back</h2>
-
-        @using (Html.BeginForm("Login", "Staff", FormMethod.Post))
-        {
-            @Html.AntiForgeryToken()
-
-            <div class="form-group">
-                @Html.Label("userName", "User Name", new { @class = "control-label" })
-                @Html.TextBox("userName", null, new { @class = "form-control", placeholder = "Enter your username" })
+        <!-- Left: Welcome Section -->
+        <div class="welcome-section">
+            <div class="welcome-content">
+                <h1 class="welcome-title">Welcome to<br>Digital Library</h1>
+                <p class="welcome-text">
+                    Access thousands of ebooks, academic resources, and digital content
+                    from anywhere, anytime. Your gateway to knowledge and learning.
+                </p>
             </div>
-            <div class="form-group">
-                @Html.Label("pass", "Password", new { @class = "control-label" })
-                @Html.TextBox("pass", null, new { @class = "form-control", placeholder = "Enter your password", type = "password" })
+        </div>
+
+        <!-- Right: Login Section -->
+        <div class="login-section">
+            <div class="logo">
+                <i class="fas fa-book-reader"></i> Digital Library
             </div>
-            <div class="form-group">
-                <input type="submit" value="Login" class="btn btn-primary btn-block" />
+            <p class="tagline">Your gateway to knowledge and learning</p>
+
+            <!-- User Type Selector -->
+            <div class="user-type-selector">
+                <div class="user-type-btn admin active" onclick="selectUserType('admin')">
+                    <i class="fas fa-user-shield user-icon"></i>
+                    <h4 class="user-type-title">Administrator</h4>
+                    <p class="user-type-desc">Manage books, users, and system</p>
+                </div>
+                <div class="user-type-btn user" onclick="selectUserType('user')">
+                    <i class="fas fa-user user-icon"></i>
+                    <h4 class="user-type-title">Reader</h4>
+                    <p class="user-type-desc">Browse and read ebooks</p>
+                </div>
             </div>
 
-            if (!ViewData.ModelState.IsValid)
-            {
-                <div class="alert alert-danger">@Html.ValidationSummary(true)</div>
-            }
-        }
+            <!-- Admin Login Form -->
+            <div id="adminLoginForm" class="login-form active">
+                <div class="form-header">
+                    <h3 class="form-title">Admin Login</h3>
+                    <p class="form-subtitle">Sign in to manage the library system</p>
+                </div>
 
-        
+                @using (Html.BeginForm("Login", "Staff", FormMethod.Post, new { id = "adminForm" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <i class="fas fa-user input-icon"></i>
+                            @Html.TextBox("userName", null, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Username",
+                                required = "required"
+                            })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            @Html.TextBox("pass", null, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Password",
+                                type = "password",
+                                required = "required"
+                            })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn-login">
+                            <i class="fas fa-sign-in-alt"></i> Login as Admin
+                        </button>
+                    </div>
+                }
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @Html.ValidationSummary(true)
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                }
+            </div>
+
+            <!-- User Access Section -->
+            <div id="userAccessSection" class="login-form">
+                <div class="form-header">
+                    <h3 class="form-title">Browse as Reader</h3>
+                    <p class="form-subtitle">Access our digital library collection</p>
+                </div>
+
+                <div class="user-access-content">
+                    <i class="fas fa-book-reader"></i>
+                    <h4>Explore Our Collection</h4>
+                    <p>
+                        Browse thousands of ebooks without registration.
+                        Read online or download for offline reading.
+                    </p>
+
+                    <a href="@Url.Action("UserIndex", "Book")" class="btn-user-access">
+                        <i class="fas fa-external-link-alt"></i> Enter Library
+                    </a>
+
+                    <div style="margin-top: 15px;">
+                        <p style="color: #666; margin-bottom: 5px; font-size: 13px;">No login required for readers</p>
+                        <p style="color: #666; font-size: 12px;">
+                            <i class="fas fa-info-circle"></i>
+                            Contact admin for borrowing privileges
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; @DateTime.Now.Year Digital Library System. All rights reserved.
+            </div>
+        </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        function selectUserType(type) {
+            // Update active button
+            $('.user-type-btn').removeClass('active');
+            $('.user-type-btn.' + type).addClass('active');
+
+            // Show corresponding section
+            $('.login-form').removeClass('active');
+
+            if (type === 'admin') {
+                $('#adminLoginForm').addClass('active');
+            } else {
+                $('#userAccessSection').addClass('active');
+            }
+
+            // Add animation
+            $('.login-form.active').css('animation', 'fadeIn 0.5s ease');
+        }
+
+        // Form submission enhancement
+        $(document).ready(function () {
+            $('#adminForm').submit(function (e) {
+                var userName = $('input[name="userName"]').val();
+                var password = $('input[name="pass"]').val();
+
+                if (!userName || !password) {
+                    e.preventDefault();
+                    $('input[name="userName"], input[name="pass"]').addClass('is-invalid');
+
+                    // Show error message if not already shown
+                    if (!$('.alert').length) {
+                        var errorHtml = '<div class="alert alert-danger alert-dismissible fade show" role="alert">';
+                        errorHtml += 'Please fill in all required fields.';
+                        errorHtml += '<button type="button" class="close" data-dismiss="alert" aria-label="Close">';
+                        errorHtml += '<span aria-hidden="true">&times;</span></button></div>';
+                        $('#adminLoginForm').append(errorHtml);
+                    }
+                }
+            });
+
+            // Remove error state on input
+            $('input[name="userName"], input[name="pass"]').on('input', function () {
+                $(this).removeClass('is-invalid');
+            });
+
+            // Auto-focus username field when admin form is shown
+            $(document).on('click', '.user-type-btn.admin', function () {
+                setTimeout(function () {
+                    $('input[name="userName"]').focus();
+                }, 300);
+            });
+        });
+    </script>
 </body>
 </html>

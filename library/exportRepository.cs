@@ -22,7 +22,7 @@ namespace library
         public Nullable<decimal> price { get; set; }
         public Nullable<decimal> total { get; set; }
     
-        public virtual staff staff { get; set; }
         public virtual book book { get; set; }
+        public virtual staff staff { get; set; }
     }
 }

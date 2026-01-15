@@ -19,6 +19,7 @@ namespace library
         public Nullable<System.DateTime> overDueDate { get; set; }
         public Nullable<int> overDueNumber { get; set; }
         public Nullable<decimal> fineAmount { get; set; }
+        public string note { get; set; }
     
         public virtual transactionBorrow transactionBorrow { get; set; }
     }
